@@ -1,0 +1,460 @@
+:root {
+  --cream: #FBF3EC;
+  --paper: #F3E9D2;
+  --wine: #7A1220;
+  --wine-deep: #4A0A12;
+  --wine-soft: #B65C61;
+  --gold: #C9A227;
+  --ink: #3A0A12;
+  --orbit-z: 175px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'Cormorant Garamond', serif;
+  overflow-y: auto !important;
+  min-height: 100vh;
+}
+
+.script-title {
+  font-family: 'Great Vibes', cursive;
+  font-size: 3.2rem;
+  font-weight: 400;
+  margin: 0.1em 0 0.3em;
+  color: var(--wine);
+}
+
+.header-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  margin-bottom: 0;
+}
+
+.nama-panggilan {
+  font-family: 'Great Vibes', cursive;
+  font-size: 3.2rem;
+  font-weight: 400;
+  margin: 0.1em 0 0.3em;
+  color: var(--wine);
+}
+
+.deskripsi {
+  font-family: Georgia, 'Times New Roman', garamond, serif;
+  font-style: italic;
+  font-size: 1rem;
+  margin: 0;
+  max-width: 500px;
+  color: #B65C61;
+}
+
+.eyebrow {
+  text-align: center;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  display: block;
+  width: 100%;
+  color: var(--gold);
+  margin: 0 auto;
+}
+
+/* ---------- SCREEN SYSTEM ---------- */
+.screen {
+  position: fixed;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  text-align: center;
+}
+.screen.active { display: flex; }
+.screen.scroll-page {
+  display: none;
+  align-items: center;
+  overflow-y: auto;
+  padding-top: 4rem;
+  padding-bottom: 6rem;
+  justify-content: flex-start;
+}
+.screen.scroll-page.active { display: flex; }
+
+/* ---------- GATE ---------- */
+.gate-box { max-width: 380px; }
+.gate-text {
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+}
+.code-input-row { margin-bottom: 1.2rem; }
+#code-input {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 1.4rem;
+  letter-spacing: 0.4em;
+  text-align: center;
+  padding: 0.7rem 1rem;
+  width: 220px;
+  border: 2px solid var(--wine-soft);
+  border-radius: 999px;
+  outline: none;
+  background: #fff;
+  color: var(--ink);
+  cursor: default;
+}
+#code-input:focus { border-color: var(--wine); }
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 64px);
+  gap: 0.6rem;
+  justify-content: center;
+  margin: 0 auto 1.2rem;
+}
+.key {
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 600;
+  font-size: 1.2rem;
+  width: 64px;
+  height: 56px;
+  border-radius: 14px;
+  border: 1.5px solid var(--wine-soft);
+  background: #fff;
+  color: var(--wine);
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+.key:hover { transform: translateY(-2px); }
+.key:active { transform: translateY(0); background: var(--wine); color: #fff; }
+.key-clear { color: var(--wine-deep); font-size: 1rem; }
+.key-enter { background: var(--wine); color: #fff; }
+.key-enter:hover { background: var(--wine-deep); }
+
+.btn-primary {
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 0.7rem 2.2rem;
+  border: none;
+  border-radius: 999px;
+  background: var(--wine);
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.btn-primary:hover { background: var(--wine-deep); transform: translateY(-2px); }
+
+.gate-error {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 0.85rem;
+  color: var(--wine-deep);
+  opacity: 0;
+  margin-top: 0.6rem;
+  transition: opacity 0.3s ease;
+}
+.gate-error.show { opacity: 1; }
+.shake { animation: shake 0.4s; }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  75% { transform: translateX(8px); }
+}
+
+/* ---------- HUB ---------- */
+.hub-caption {
+  position: absolute;
+  top: 7%;
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--wine-soft);
+  max-width: 320px;
+}
+.orbit-wrap {
+  position: relative;
+  width: 420px;
+  height: 420px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- HEART SHAPE (clip-path, isi img bebas diganti) ---------- */
+.heart-big-frame {
+  position: relative;
+  width: 225px;
+  height: 200px;
+  clip-path: url(#heartClip);
+  background: linear-gradient(160deg, var(--wine-soft), var(--wine));
+  filter: drop-shadow(0 10px 20px rgba(74, 10, 18, 0.45));
+  z-index: 5;
+}
+.heart-big-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.orbit3d {
+  position: absolute;
+  inset: 0;
+}
+.orbit-item {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+}
+.orbit-face {
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  will-change: transform, opacity;
+}
+
+.heart-small-frame {
+  position: relative;
+  width: 80px;
+  height: 75px;
+  border: none;
+  padding: 0;
+  clip-path: url(#heartClip);
+  background: linear-gradient(160deg, #fff, var(--wine-soft));
+  cursor: pointer;
+  filter: drop-shadow(0 4px 10px rgba(74, 10, 18, 0.35));
+  transition: filter 0.2s ease;
+}
+.heart-small-frame:hover { filter: drop-shadow(0 6px 14px rgba(74, 10, 18, 0.55)); }
+.heart-small-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.orbit-label {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--wine);
+  background: rgba(255,255,255,0.85);
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* ---------- MUSIC BUTTON ---------- */
+.btn-music {
+  position: absolute;
+  bottom: 5%;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.6rem 1.4rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--wine);
+  background: transparent;
+  color: var(--wine);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: background 0.2s ease, color 0.2s ease;
+  z-index: 5;
+}
+.btn-music:hover { background: var(--wine); color: #fff; }
+
+/* ---------- SCROLL PAGES (journey / joel / memory / wishes) ---------- */
+.page-inner {
+  max-width: 560px;
+  width: 100%;
+  max-height: none !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+.entry {
+  margin: 2.5rem 0;
+  padding-bottom: 2rem;
+  border-bottom: 1px dashed var(--wine-soft);
+}
+.photo-frame {
+  background: #fff;
+  padding: 10px 10px 18px;
+  border-radius: 6px;
+  border: 1px solid var(--gold);
+  box-shadow: 0 14px 30px rgba(58, 10, 18, 0.18);
+  margin-bottom: 1rem;
+  display: block;
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+}
+.entry-photo {
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  max-height: 250px;
+  object-fit: cover;
+  position: center;
+  border-radius: 12px;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+.entry-date {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--wine-soft);
+  margin: 0 0 0.3rem;
+}
+.entry-text {
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+.paragraph-text {
+  font-size: 1.15rem;
+  line-height: 1.6;
+  text-align: justify;
+}
+
+.back-btn {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 600;
+  padding: 0.55rem 1.2rem;
+  border-radius: 999px;
+  border: none;
+  background: var(--wine);
+  color: #fff;
+  cursor: pointer;
+  z-index: 20;
+  box-shadow: 0 4px 14px rgba(58, 10, 18, 0.35);
+}
+.back-btn:hover { background: var(--wine-deep); }
+
+/* ---------- LOVE LETTERS (paper look) ---------- */
+.paper-bg {
+  background:
+    repeating-linear-gradient(var(--paper) 0px, var(--paper) 31px, #e6d9b8 32px),
+    var(--paper);
+}
+.paper-bg .page-inner { position: relative; }
+.letter {
+  position: relative;
+  background: var(--paper);
+  border: 1px solid #e2d3a6;
+  box-shadow: 0 10px 22px rgba(58, 10, 18, 0.18);
+  padding: 2rem 2rem 1.4rem;
+  margin: 2.5rem 0;
+  transform: rotate(-1deg);
+  font-family: 'Cormorant Garamond', serif;
+}
+.letter:nth-child(even) { transform: rotate(1deg); }
+.letter::before {
+  content: "";
+  position: absolute;
+  top: 0; right: 0;
+  border-width: 0 26px 26px 0;
+  border-style: solid;
+  border-color: transparent #fff transparent transparent;
+  filter: drop-shadow(-2px 2px 2px rgba(0,0,0,0.08));
+}
+.letter-date {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  color: var(--wine);
+  margin: 0 0 0.8rem;
+}
+.letter-text {
+  font-size: 1.2rem;
+  line-height: 1.75;
+  white-space: pre-line;
+}
+.letter-sign {
+  text-align: right;
+  font-style: italic;
+  color: var(--wine);
+  margin-top: 1rem;
+}
+
+/* ---------- 100 REASONS ---------- */
+.reason-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 0.9rem;
+  margin-top: 1.5rem;
+}
+.reason-box {
+  background: #fff;
+  border: 1.5px solid var(--wine-soft);
+  border-radius: 12px;
+  padding: 0.9rem 0.7rem;
+  min-height: 110px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  text-align: left;
+}
+.reason-number {
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 700;
+  font-size: 0.75rem;
+  color: var(--wine);
+}
+.reason-text {
+  font-size: 0.95rem;
+  line-height: 1.35;
+  outline: none;
+}
+
+/* ---------- PETAL TRANSITION OVERLAY (bunga jatuh) ---------- */
+#petal-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  overflow: hidden;
+}
+.petal {
+  position: absolute;
+  top: -60px;
+  animation-name: fall;
+  animation-timing-function: ease-in;
+  animation-fill-mode: forwards;
+  line-height: 1;
+}
+@keyframes fall {
+  to {
+    transform: translateY(115vh) rotate(300deg);
+    opacity: 0.15;
+  }
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 500px) {
+  .orbit-wrap { width: 300px; height: 300px; }
+  .script-title { font-size: 2.4rem; }
+  .heart-big-frame { width: 130px; height: 120px; }
+  .heart-small-frame { width: 50px; height: 46px; }
+  .keypad { grid-template-columns: repeat(3, 56px); }
+  .key { width: 56px; height: 50px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .petal { animation: none !important; }
+}

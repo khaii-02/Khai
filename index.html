@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Mensiversary, Sayangku.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container" id="screen-journey; screen-joel; screen-letters; screen-reasons; screen-memory; screen-wishes"> </div>
+
+<!-- ============================================================ -->
+<!-- SVG CLIPPATH UNTUK BENTUK LOVE (jangan diubah) -->
+<!-- ============================================================ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <clipPath id="heartClip" clipPathUnits="objectBoundingBox">
+      <path d="M0.5,0.95 C0.15,0.72 0,0.50 0,0.32 C0,0.12 0.15,0 0.32,0 C0.42,0 0.5,0.06 0.5,0.18 C0.5,0.06 0.58,0 0.68,0 C0.85,0 1,0.12 1,0.32 C1,0.50 0.85,0.72 0.5,0.95 Z"/>
+    </clipPath>
+  </defs>
+</svg>
+
+<!-- ============================================================ -->
+<!-- OVERLAY TRANSISI BUNGA (jangan diubah, dipakai otomatis oleh JS) -->
+<!-- ============================================================ -->
+<div id="petal-overlay"></div>
+
+<!-- ============================================================ -->
+<!-- 1. HALAMAN GERBANG KODE -->
+<!-- ============================================================ -->
+<section class="screen active" id="screen-gate">
+  <div class="gate-box">
+    <p class="eyebrow">sebab setiap tanggal<br>punya ceritanya sendiri</p>
+    <h1 class="script-title">Happy Mensive</h1>
+    <p class="gate-text">masukin kodenya ya sayang</p>
+    <div class="code-input-row">
+      <input type="text" id="code-input" maxlength="6" placeholder="••••••" autocomplete="off" readonly>
+    </div>
+
+    <div class="keypad">
+      <button class="key" data-num="1">1</button>
+      <button class="key" data-num="2">2</button>
+      <button class="key" data-num="3">3</button>
+      <button class="key" data-num="4">4</button>
+      <button class="key" data-num="5">5</button>
+      <button class="key" data-num="6">6</button>
+      <button class="key" data-num="7">7</button>
+      <button class="key" data-num="8">8</button>
+      <button class="key" data-num="9">9</button>
+      <button class="key key-clear" id="key-clear" aria-label="hapus">⌫</button>
+      <button class="key" data-num="0">0</button>
+      <button class="key key-enter" id="key-enter" aria-label="lanjut">✓</button>
+    </div>
+
+    <p class="gate-error" id="gate-error">kodenya belum tepat nih nduut, hayo masa salah?<br>coba lagi ya, sayang?</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 2. HALAMAN HUB (LOVE BESAR + LOVE KECIL MENGORBIT) -->
+<!-- ============================================================ -->
+<section class="screen" id="screen-hub">
+  <div class="header-text">
+    <h1 class="nama-panggilan">Kasihku, Joel</h1>
+    <p class="deskripsi">seluruh rasa nyaman, rindu, dan kasih sayang yang ku miliki sengaja ku titipkan pada ruang-ruang hati di bawah ini. Semoga kamu bisa merasakan betapa berharganya setiap detik yang kita lalui bersama saat membukanya.</p>
+  </div>
+
+  <div class="orbit-wrap">
+    <!-- LOVE BESAR: ganti src img ini dengan foto kamu -->
+    <div class="heart-big-frame">
+      <img src="seonghyeon × juhoon _ manips.jpg" alt="">
+    </div>
+
+    <div class="orbit3d">
+      <!-- love kecil 1 -> our journey -->
+      <div class="orbit-item" data-angle="0">
+        <div class="orbit-face">
+          <button class="heart-small-frame" data-target="journey" aria-label="Our Journey">
+            <img src="alurkita.jpg" alt="">
+          </button>
+          <span class="orbit-label">alur kita</span>
+        </div>
+      </div>
+      <!-- love kecil 2 -> my love, Joel -->
+      <div class="orbit-item" data-angle="60">
+        <div class="orbit-face">
+          <button class="heart-small-frame" data-target="joel" aria-label="My Love, Joel">
+            <img src="juhoon1.jpg" alt="">
+          </button>
+          <span class="orbit-label">pemilik dekap</span>
+        </div>
+      </div>
+      <!-- love kecil 3 -> love letters -->
+      <div class="orbit-item" data-angle="120">
+        <div class="orbit-face">
+          <button class="heart-small-frame" data-target="letters" aria-label="Love Letters">
+            <img src="amplop.jpg" alt="">
+          </button>
+          <span class="orbit-label">bingkisan kata</span>
+        </div>
+      </div>
+      <!-- love kecil 4 -> 100 reasons -->
+      <div class="orbit-item" data-angle="180">
+        <div class="orbit-face">
+          <button class="heart-small-frame" data-target="reasons" aria-label="100 Reasons">
+            <img src="sebab.jpg" alt="">
+          </button>
+          <span class="orbit-label">sebab mengagumi</span>
+        </div>
+      </div>
+      <!-- love kecil 5 -> our memory -->
+      <div class="orbit-item" data-angle="240">
+        <div class="orbit-face">
+          <button class="heart-small-frame" data-target="memory" aria-label="Our Memory">
+            <img src="gemuruh.jpg" alt="">
+          </button>
+          <span class="orbit-label">gemuruh pengetat peluk</span>
+        </div>
+      </div>
+      <!-- love kecil 6 -> wishes -->
+      <div class="orbit-item" data-angle="300">
+        <div class="orbit-face">
+          <button class="heart-small-frame" data-target="wishes" aria-label="Wishes">
+            <img src="wish.jpg" alt="">
+          </button>
+          <span class="orbit-label">bentala doa</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button class="btn-music" id="btn-music">
+    <span id="music-icon">♪</span> <span id="music-label">Putar lagu kita</span>
+  </button>
+  <audio id="bg-audio" src="love-w2e.mp3" loop></audio>
+</section>
+
+<!-- ============================================================ -->
+<!-- 3. OUR JOURNEY (scroll panjang, template foto + teks) -->
+<!-- ============================================================ -->
+<section class="screen scroll-page" id="screen-journey">
+  <div class="page-inner">
+    <p class="eyebrow">babak pertama</p>
+    <h1 class="script-title">Our Journey</h1>
+
+    <!-- === TEMPLATE ENTRY: copy-paste blok <div class="entry"> ini untuk menambah cerita === -->
+    <div class="entry">
+      <div class="photo-frame"><img class="entry-photo" src="https://via.placeholder.com/500x350?text=Ganti+Foto" alt=""></div>
+      <p class="entry-date">hari pertama kita</p>
+      <p class="entry-text">Tulis ceritanya di sini...</p>
+    </div>
+
+    <div class="entry">
+      <div class="photo-frame"><img class="entry-photo" src="https://via.placeholder.com/500x350?text=Ganti+Foto" alt=""></div>
+      <p class="entry-date">momen berikutnya</p>
+      <p class="entry-text">Tulis ceritanya di sini...</p>
+    </div>
+
+    <div class="entry">
+      <div class="photo-frame"><img class="entry-photo" src="https://via.placeholder.com/500x350?text=Ganti+Foto" alt=""></div>
+      <p class="entry-date">momen berikutnya</p>
+      <p class="entry-text">Tulis ceritanya di sini...</p>
+    </div>
+    <!-- === akhir template, tinggal copy blok .entry di atas untuk nambah === -->
+
+  </div>
+  <button class="back-btn" data-target="hub">‹ kembali</button>
+</section>
+
+<!-- ============================================================ -->
+<!-- 4. MY LOVE, JOEL (scroll panjang, sama seperti journey) -->
+<!-- ============================================================ -->
+<section class="screen scroll-page" id="screen-joel">
+  <div class="page-inner">
+    <p class="eyebrow">untukmu</p>
+    <h1 class="script-title">Pemilik hati, Joel.</h1>
+
+    <div class="entry">
+      <div class="photo-frame"><img class="entry-photo" src="juhoon3.jpg" alt=""></div>
+      <p class="entry-text">Ada orang yang datang hanya untuk singgah, dan ada yang datang untuk tinggal. Kamu, entah sejak kapan tepatnya, sudah berpindah dari sekadar singgah menjadi pemilik dari ruang yang paling dalam di hatiku — ruang yang bahkan aku sendiri jarang mengizinkan siapa pun untuk masuk.</p>
+      <div class="photo-frame"><img class="entry-photo" src="juhoon4.jpg" alt=""></div>
+      <p class="entry-text">Aku tidak pernah benar-benar menyerahkan hati ini pada siapa pun sebelumnya, bukan karena tidak ingin, tapi karena aku selalu memilih untuk berjaga-jaga. Namun kamu punya cara yang berbeda — kamu tidak memaksa pintu itu terbuka, kamu hanya terus berdiri di depannya dengan sabar, hingga suatu hari aku sadar bahwa aku sendiri yang membukakannya untukmu, tanpa ragu, tanpa perlu dipaksa lagi.</p>
+      <div class="photo-frame"><img class="entry-photo" src="juhoon2.jpg" alt=""></div>
+      <p class="entry-text">Sejak saat itu, aku mengagumi parasmu bukan hanya sesekali, tapi setiap hari, seolah rasa kagum itu tidak pernah punya batas waktu untuk berhenti. Setiap kali kamu mengirimkan foto — entah itu foto sederhana saat kamu sedang santai, atau sekadar potret wajahmu di pagi hari — aku selalu punya satu kata yang refleks keluar sebelum sempat kupikirkan: cantik. Bukan basa-basi, bukan pula rayuan kosong, tapi kejujuran yang terus terulang, karena setiap kali aku melihatmu, rasanya seperti melihatmu untuk pertama kali lagi.</p>
+      <div class="photo-frame"><img class="entry-photo" src="juhoon5.jpg" alt=""></div>
+      <p class="entry-text">Kamu memiliki hatiku bukan karena kamu memintanya dengan gagah, tapi karena kamu merawatnya dengan telaten — seperti seseorang yang tahu betul bahwa sesuatu yang berharga tidak boleh digenggam terlalu erat hingga rusak, juga tidak boleh dilepas begitu saja hingga hilang. Kamu menemukan jalan tengah itu, dan di situlah aku merasa paling aman.</p>
+      <div class="photo-frame"><img class="entry-photo" src="hyeonhoon2.jpg" alt=""></div>
+      <p class="entry-text">Sebagai pacarmu, aku ingin kamu tahu bahwa menyayangimu bukan sesuatu yang aku lakukan setengah-setengah. Aku menyayangimu dalam artian yang utuh — memperhatikan hal-hal kecil yang mungkin kamu anggap remeh, mengingat detail yang pernah kamu ceritakan sepintas, ikut khawatir ketika kamu belum makan, ikut senang ketika harimu berjalan baik. Aku ingin menjadi orang yang bukan cuma hadir di saat senang, tapi juga bertahan di saat kamu sedang tidak baik-baik saja.</p>
+      <div class="photo-frame"><img class="entry-photo" src="hyeonhoon3.jpg" alt=""></div>
+      <p class="entry-text">Maka izinkan aku mengatakannya dengan sederhana namun sepenuh hati: hatiku adalah milikmu, Joel — bukan sebagai barang yang kuserahkan sekali lalu selesai, melainkan sebagai sesuatu yang terus-menerus kupilih untuk kuberikan, hari demi hari, karena kamu terus membuktikan bahwa kamu pantas menjaganya.</p>
+      <div class="photo-frame"><img class="entry-photo" src="juhoon6.jpg" alt=""></div>
+      <p class="entry-text">Dan selama kamu masih menjadi kamu yang seperti ini — yang cantik luar dalam tanpa perlu berusaha, yang lembut tanpa dibuat-buat, yang setia tanpa perlu diminta — aku rasa tidak akan ada orang lain yang bisa menggantikan posisi itu. Sebab hati ini sudah lebih dulu memilihmu sebagai pemiliknya, jauh sebelum aku sempat memikirkannya secara sadar.</p>
+    </div>
+  </div>
+  <button class="back-btn" data-target="hub">‹ kembali</button>
+</section>
+
+<!-- ============================================================ -->
+<!-- 5. LOVE LETTERS (latar kertas) -->
+<!-- ============================================================ -->
+<section class="screen scroll-page paper-bg" id="screen-letters">
+  <div class="page-inner">
+    <p class="eyebrow">tinta dan rasa</p>
+    <h1 class="script-title">Love Letters</h1>
+
+    <!-- === TEMPLATE SURAT: copy blok <div class="letter"> untuk nambah surat === -->
+    <div class="letter">
+      <p class="letter-date">060626</p>
+      <p class="letter-text">Ntik, banyak yang mengira cinta harus semegah kembang api — meletup sekali, terang sesaat, lalu padam meninggalkan asap. Tapi aku menemukan cinta dalam wujud yang jauh lebih senyap: dalam pesan singkat yang menanyakan apakah aku sudah makan, dalam caramu masih mengingat hal remeh yang pernah kuceritakan sekali saja, dalam kesabaranmu menghadapi aku yang sedang rewel tanpa alasan jelas.<br>
+Aku belajar bahwa menyayangi bukan perkara mengagumi yang paling indah darimu, melainkan menerima yang paling biasa — dirimu yang lelah, dirimu yang diam tanpa sebab, dirimu yang sesekali keras kepala. Dan entah bagaimana caranya, di antara segala yang biasa itu, aku justru menemukan tempat pulang.<br>
+Aku tak meminta kesempurnaan. Aku hanya meminta kau tetap menjadi dirimu apa adanya — sebab ternyata itulah yang paling kucari, tanpa pernah kusadari sebelumnya.<br>
+Terima kasih sudah mengubah hal-hal biasa menjadi terasa berarti.</p>
+      <p class="letter-sign">— Isamu.</p>
+    </div>
+    <div class="letter">
+      <p class="letter-date">060726</p>
+      <p class="letter-text">Nduut, isa tak pernah pandai membaca hari esok, tapi ada satu hal yang aku yakini melebihi segala keraguanku sendiri: aku mencintaimu, dan aku ingin namamu tetap tertulis di setiap halaman pada buku yang belum sempat kubaca.<br>
+Aku ingin kita menjadi dua orang yang sungguh-sungguh memilih untuk saling mencintai — bukan karena terpaksa atau sekadar kebiasaan, melainkan karena kita berdua benar-benar menginginkannya. Aku sadar, hubungan yang baik bukan yang tanpa gesekan, melainkan yang tahu caranya berdamai setelah gesekan itu terjadi. Aku berharap kita bisa terus belajar itu bersama — saling memahami, saling melapangkan ego, saling memilih untuk tinggal.<br>
+Satu bulan ini baru sehelai daun dari pohon yang ingin kutumbuhkan bersamamu. Aku cinta kamu yang, I really mean it.</p>
+      <p class="letter-sign">— Isamu.</p>
+    </div>
+  </div>
+  <button class="back-btn" data-target="hub">‹ kembali</button>
+</section>
+
+<!-- ============================================================ -->
+<!-- 6. 100 REASONS (kotak-kotak alasan) -->
+<!-- ============================================================ -->
+<section class="screen scroll-page" id="screen-reasons">
+  <div class="page-inner">
+    <p class="eyebrow">satu per satu</p>
+    <h1 class="script-title">100 Alasan<br>Jatuh Hati Pada Ntik</h1>
+
+    <div class="reason-grid" id="reason-grid">
+      <!-- Diisi otomatis oleh JS jadi 100 kotak, tinggal klik & ganti teksnya langsung di sini kalau mau manual -->
+    </div>
+  </div>
+  <button class="back-btn" data-target="hub">‹ kembali</button>
+</section>
+
+<!-- ============================================================ -->
+<!-- 7. OUR MEMORY (scroll panjang, sama seperti journey) -->
+<!-- ============================================================ -->
+<section class="screen scroll-page" id="screen-memory">
+  <div class="page-inner">
+    <p class="eyebrow">kenangan</p>
+    <h1 class="script-title">Our Memory</h1>
+
+    <div class="entry">
+      <div class="photo-frame"><img class="entry-photo" src="https://via.placeholder.com/500x350?text=Ganti+Foto" alt=""></div>
+      <p class="entry-text">Tulis kenangannya di sini...</p>
+    </div>
+
+    <div class="entry">
+      <div class="photo-frame"><img class="entry-photo" src="https://via.placeholder.com/500x350?text=Ganti+Foto" alt=""></div>
+      <p class="entry-text">Tulis kenangannya di sini...</p>
+    </div>
+  </div>
+  <button class="back-btn" data-target="hub">‹ kembali</button>
+</section>
+
+<!-- ============================================================ -->
+<!-- 8. WISHES (scroll panjang, sama seperti journey) -->
+<!-- ============================================================ -->
+<section class="screen scroll-page" id="screen-wishes">
+  <div class="page-inner">
+    <p class="eyebrow">harapan</p>
+    <h1 class="script-title">Wishes</h1>
+
+    <div class="entry">
+      <div class="photo-frame"><img class="entry-photo" src="hyeonhoon1.jpg" alt=""></div>
+      <p class="deskripsi">Doa ini ku titipkan pada waktu, agar ia menjaga apa yang tak sempat ku ucap lewat kata.</p>
+      <p class="paragraph-text">Tuhan, jika Kau izinkan aku menulis harap untuk hubungan ini, biarlah aku memohon satu hal yang sederhana namun tak pernah mudah: agar kami tumbuh dalam pengertian yang makin dalam, bukan sekadar saling menerima, tapi benar-benar saling memahami — mengerti diam yang butuh ditemani, mengerti lelah yang tak sempat diucapkan, mengerti luka yang kadang bersembunyi di balik senyum yang dipaksakan.<br>
+Ajari kami untuk melihat bukan hanya dari sudut pandang sendiri, tapi juga dari mata yang satunya lagi — agar setiap salah paham tak berubah jadi jarak, dan setiap perbedaan tak berubah jadi tembok.<br>
+Dan jika ego adalah bara yang mudah menyala di antara dua hati yang keras kepala, berilah kami kelapangan untuk lebih dulu memadamkannya, bukan menyalakannya lebih besar. Ajari kami untuk berani mengalah tanpa merasa kalah, untuk berani meminta maaf tanpa merasa direndahkan, dan untuk berani mendengar tanpa buru-buru membela diri. Semoga kami belajar bahwa cinta yang bertahan bukan yang tanpa gesekan, tapi yang tahu cara berdamai setelah gesekan itu terjadi.<br>
+Genggam kami erat-erat dalam kebersamaan ini, Tuhan. Jangan biarkan waktu mengikis rasa yang hari ini masih begitu hangat, jangan biarkan rutinitas membuat kami lupa caranya saling melihat dengan penuh. Ajari kami merayakan hal-hal kecil selayaknya hal besar, dan menghadapi hal besar dengan setenang menghadapi hal kecil.<br>
+Jika suatu hari nanti langkah kami terasa berat, semoga kami tetap memilih untuk berjalan berdampingan — bukan karena tak ada jalan lain, tapi karena kami sungguh-sungguh memilih satu sama lain, hari ini, dan di hari-hari setelahnya.Dan pada akhirnya, semoga kebersamaan ini bukan sekadar bertahan, tapi bertumbuh — semakin dewasa, semakin saling memahami, semakin saling menerima, hingga waktu yang panjang itu terasa singkat karena dilalui berdua.<br>
+Amin.</p>
+    </div>
+  </div>
+  <button class="back-btn" data-target="hub">‹ kembali</button>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
